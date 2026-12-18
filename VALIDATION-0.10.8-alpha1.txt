@@ -1,0 +1,33 @@
+# Watch Notify+ 0.10.8 Alpha 1 — validation report
+
+Date: 2026-12-18
+Target: Amazfit Balance 2 (LyonW), Zepp OS API 4.2, deviceSource 9568515
+Watch appId: 19768516
+Version: code 18 / 0.10.8
+
+## Implemented
+- Watch page sends the locally recorded OPUS file through ZML sendFile().
+- Companion onReceivedFile() waits for the transferred state and reads the received temporary file.
+- Companion forwards binary bytes to the authenticated 127.0.0.1:18765 listener using the pairing token.
+- Android listener accepts POST /voice, limits payload to 128 bytes–1 MiB, validates Ogg Opus (OggS + OpusHead), computes SHA-256, stores content-addressed files in app-private storage, and retains at most 20 files.
+- Watch receives voice.saved / voice.failed status notifications.
+- Existing notification and text-reply API remains unchanged.
+
+## Automated validation (as recorded in this handoff)
+- Node tests: 84 passed, 0 failed.
+- Node syntax checks: page/index.js and app-side/index.js passed.
+- Zepp preview build: passed; generated ZAB contains LyonW ZPK, app-side.zip, device.zip.
+- Java VoiceOpusValidator standalone test: 5 checks passed.
+- TypeScript check: still reports existing strict typing diagnostics elsewhere in the project; no diagnostics on the newly added app-side transfer code or the new voiceSend() lines.
+
+## Not yet verified
+- Physical Amazfit Balance 2 recording and transfer.
+- Recorder output must actually be Ogg Opus with OggS and OpusHead; strict validation may reveal a container mismatch on device.
+- Zepp companion on the target phone must expose the received file at data://temp/... and be able to reach the local Android loopback server.
+- Android app APK has not been rebuilt. Existing Android signing key is not present in the handoff.
+- Recordings are stored in Android app-private storage; no export/listening UI has been added yet.
+
+## Safety
+- No audio is sent to cloud or third-party transcription services.
+- The local listener requires the existing pairing token.
+- Only a bounded file is accepted; no user-controlled filesystem path is used.
