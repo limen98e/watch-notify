@@ -11,14 +11,13 @@ Version: code 18 / 0.10.8
 - Companion forwards binary bytes to the authenticated 127.0.0.1:18765 listener using the pairing token.
 - Android listener accepts POST /voice, limits payload to 128 bytes–1 MiB, validates Ogg Opus (OggS + OpusHead), computes SHA-256, stores content-addressed files in app-private storage, and retains at most 20 files.
 - Watch receives voice.saved / voice.failed status notifications.
-- Existing notification and text-reply API remains unchanged.
 
-## Automated validation (as recorded in this handoff)
-- Node tests: 84 passed, 0 failed.
-- Node syntax checks: page/index.js and app-side/index.js passed.
-- Zepp preview build: passed; generated ZAB contains LyonW ZPK, app-side.zip, device.zip.
-- Java VoiceOpusValidator standalone test: 5 checks passed.
-- TypeScript check: still reports existing strict typing diagnostics elsewhere in the project; no diagnostics on the newly added app-side transfer code or the new voiceSend() lines.
+## Automated validation re-run
+- Node test suite: 84 passed, 0 failed (Node v22.16.0).
+- Java VoiceOpusValidator standalone test: 5 checks passed (javac/java).
+- Nested device.zip and app-side.zip inside the preview ZPK both pass ZIP integrity checks.
+- ZPK manifest confirms appId 19768516, version 0.10.8 / code 18, target API 4.2 and LyonW deviceSource 9568515.
+- Source archive ZIP integrity check passed.
 
 ## Not yet verified
 - Physical Amazfit Balance 2 recording and transfer.
@@ -31,3 +30,7 @@ Version: code 18 / 0.10.8
 - No audio is sent to cloud or third-party transcription services.
 - The local listener requires the existing pairing token.
 - Only a bounded file is accepted; no user-controlled filesystem path is used.
+
+## Distribution status
+- The ZPK and source ZIP are present in the local handoff workspace but have not been uploaded as binary GitHub assets.
+- The old QR image decodes to an obsolete hostname (limen98.github.io) and must not be used. Generate a replacement only after a public asset URL has been verified.
